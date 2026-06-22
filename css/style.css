@@ -109,6 +109,24 @@ section[id], [id] { scroll-margin-top: 84px; } /* Ziel nicht unter Sticky-Header
 .site-nav a { color: var(--text-mut); font-weight: 600; font-size: .98rem; }
 .site-nav a:hover, .site-nav a.active { color: var(--text); }
 
+/* Dropdown "Leistungen" -> Unterleistungen */
+.site-nav .has-sub { position: relative; }
+.site-nav .caret { font-size: .7em; opacity: .8; }
+.site-nav .dropdown {
+  position: absolute; top: 100%; left: 0; min-width: 250px;
+  background: var(--bg-2); border: 1px solid var(--line); border-radius: 12px;
+  padding: .5rem; margin: 0; list-style: none; box-shadow: var(--shadow);
+  display: none; flex-direction: column; gap: 0; z-index: 60;
+}
+.site-nav .has-sub:hover .dropdown,
+.site-nav .has-sub:focus-within .dropdown { display: flex; }
+.site-nav .dropdown li { padding: 0; }
+.site-nav .dropdown a {
+  display: block; padding: .5rem .7rem; border-radius: 8px;
+  color: var(--text-mut); font-weight: 600; white-space: nowrap; font-size: .95rem;
+}
+.site-nav .dropdown a:hover { background: var(--surface); color: var(--text); }
+
 .header-tel { color: var(--text) !important; font-weight: 700; white-space: nowrap; }
 .header-ort { display: none; }
 .nav-cta {
@@ -226,14 +244,41 @@ section[id], [id] { scroll-margin-top: 84px; } /* Ziel nicht unter Sticky-Header
   display: grid; place-items: center; font-size: 1.1rem; font-weight: 800; box-shadow: var(--shadow);
 }
 
-/* Prozess-Schritte */
-.steps { counter-reset: step; }
-.step { position: relative; padding-top: 1rem; border-top: 2px solid var(--line); }
-.section-light .step { border-color: var(--line-light); }
-.step .step-num { font-size: 2.2rem; font-weight: 800; color: var(--accent); }
-.step h3 { margin: .4rem 0 .3rem; }
-.step p { color: var(--ink-mut); font-size: .96rem; }
-.section-dark .step p { color: var(--text-mut); }
+/* Prozess als zusammenhängende Timeline (Ablauf "So arbeiten wir") */
+.steps-flow { list-style: none; margin: 1.5rem 0 0; padding: 0; max-width: 760px; }
+/* feste Mindesthöhe -> immer gleicher Abstand zwischen den Nummern,
+   egal wie lang der Text ist */
+.steps-flow li { position: relative; padding: 0 0 0 4.5rem; min-height: 88px; }
+.steps-flow li:last-child { min-height: 0; } /* kein Nachlauf unter dem letzten Schritt */
+/* durchgehende Verbindungslinie hinter den Nummern */
+.steps-flow li::before {
+  content: ""; position: absolute; left: 23px; top: 4px; bottom: 0;
+  width: 2px; background: var(--line-light);
+}
+.section-dark .steps-flow li::before { background: var(--line); }
+.steps-flow li:last-child::before { display: none; }
+.steps-flow .step-num {
+  position: absolute; left: 0; top: 0; width: 48px; height: 48px; border-radius: 50%;
+  background: var(--accent); color: #062012; display: grid; place-items: center;
+  font-weight: 800; font-size: 1.1rem; z-index: 1; box-shadow: var(--shadow-sm);
+}
+.steps-flow h3 { margin: .35rem 0 .3rem; font-size: 1.1rem; }
+.steps-flow p { margin: 0; color: var(--ink-mut); }
+.section-dark .steps-flow p { color: var(--text-mut); }
+.steps-flow li > p { padding-top: .55rem; } /* Text ohne Titel mittig zur Nummer */
+
+/* Scroll-Reveal-Animationen (Engine: js/main.js -> setupReveal) */
+.js-ready .reveal { opacity: 0; will-change: opacity, transform; }
+.js-ready .reveal.fade-up    { transform: translateY(28px); }
+.js-ready .reveal.fade-down  { transform: translateY(-28px); }
+.js-ready .reveal.fade-left  { transform: translateX(28px); }
+.js-ready .reveal.fade-right { transform: translateX(-28px); }
+.js-ready .reveal.fade-scale { transform: scale(.95); }
+.js-ready .reveal.distance-sm.fade-up { transform: translateY(14px); }
+.js-ready .reveal.is-visible { opacity: 1; transform: none; }
+@media (prefers-reduced-motion: reduce) {
+  .js-ready .reveal { opacity: 1 !important; transform: none !important; }
+}
 
 /* Versprechen */
 .promise { display: flex; gap: .9rem; }
@@ -314,6 +359,26 @@ input:focus, select:focus, textarea:focus { outline: 2px solid var(--accent); bo
   display: none; place-items: center; font-size: 1.5rem; box-shadow: var(--shadow);
 }
 
+/* Text-Intro der Leistungs-Detailseiten (ohne Bild) */
+.intro-block { max-width: 760px; }
+.intro-block .lead { color: var(--ink-mut); }
+.intro-block .btn { margin-top: 1.2rem; }
+
+/* Abwechselnde Bild/Text-Reihen (Leistungs-Detailseiten) */
+.media-row { display: grid; grid-template-columns: 1fr 1fr; gap: clamp(1.5rem, 4vw, 3.5rem); align-items: center; margin-block: clamp(2.5rem, 6vw, 4.5rem); }
+.media-row .media img { width: 100%; aspect-ratio: 4/3; object-fit: cover; border-radius: var(--radius); box-shadow: var(--shadow); }
+.media-row.reverse .media { order: 2; }
+.media-row .mr-text h2 { margin-bottom: .6rem; }
+.media-row .mr-text p { color: var(--ink-mut); }
+.media-row .mr-text .ticks { margin-top: 1rem; }
+.media-row .mr-text .btn { margin-top: 1.2rem; }
+.steps-block { margin-block: clamp(2.5rem, 6vw, 4rem); padding: clamp(1.5rem, 4vw, 2.5rem); background: var(--light-2); border: 1px solid var(--line-light); border-radius: var(--radius); }
+.steps-block h2 { margin-bottom: 1.4rem; }
+@media (max-width: 760px) {
+  .media-row { grid-template-columns: 1fr; gap: 1.2rem; }
+  .media-row.reverse .media { order: 0; }
+}
+
 /* Listen mit Häkchen (Leistungsdetails) */
 .ticks { list-style: none; padding: 0; margin: 0; display: grid; gap: .6rem; }
 .ticks li { position: relative; padding-left: 1.8rem; }
@@ -349,6 +414,13 @@ input:focus, select:focus, textarea:focus { outline: 2px solid var(--accent); bo
   .site-nav li { padding: .4rem 0; }
   .nav-cta { display: inline-block; text-align: center; }
   .header-inner { gap: .8rem; }
+  /* Unterleistungen eingerückt und dauerhaft sichtbar */
+  .site-nav .dropdown {
+    position: static; display: flex; min-width: 0; padding: .2rem 0 .2rem 1rem;
+    margin: .2rem 0 0; border: 0; border-left: 2px solid var(--line);
+    border-radius: 0; background: transparent; box-shadow: none;
+  }
+  .site-nav .caret { display: none; }
 }
 @media (max-width: 900px) {
   .cols-4, .stat-band, .footer-cols { grid-template-columns: repeat(2, 1fr); }

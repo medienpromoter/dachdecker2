@@ -5,6 +5,55 @@
  * - Befüllt Elemente mit data-site-* aus content/content.js
  */
 (function () {
+  // Früh markieren, dass JS aktiv ist (steuert Reveal-Startzustand im CSS)
+  document.documentElement.classList.add("js-ready");
+
+  // Easing-Schlüsselwörter -> cubic-bezier
+  var EASING = {
+    "ease-out": "cubic-bezier(.22,.61,.36,1)",
+    "ease-in": "cubic-bezier(.55,.06,.68,.19)",
+    "ease-in-out": "cubic-bezier(.65,.05,.36,1)",
+    "ease-out-back": "cubic-bezier(.34,1.56,.64,1)",
+    "linear": "linear"
+  };
+
+  // Scroll-Reveal: blendet .reveal-Elemente beim Eintritt in den Viewport ein
+  function setupReveal() {
+    var els = document.querySelectorAll(".reveal");
+    var reduce = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    if (!("IntersectionObserver" in window) || reduce) {
+      els.forEach(function (el) { el.classList.add("is-visible"); });
+      return;
+    }
+    // nach Threshold gruppieren (ein Observer je Wert)
+    var groups = {};
+    els.forEach(function (el) {
+      var th = el.getAttribute("data-threshold") || "0.15";
+      (groups[th] = groups[th] || []).push(el);
+    });
+    Object.keys(groups).forEach(function (th) {
+      var obs = new IntersectionObserver(function (entries) {
+        entries.forEach(function (e) {
+          if (!e.isIntersecting) return;
+          var el = e.target;
+          var dur = el.getAttribute("data-duration") || "600";
+          var delay = el.getAttribute("data-delay") || "0";
+          var ease = EASING[el.getAttribute("data-easing")] || EASING["ease-out"];
+          el.style.transition =
+            "opacity " + dur + "ms " + ease + " " + delay + "ms, " +
+            "transform " + dur + "ms " + ease + " " + delay + "ms";
+          el.classList.add("is-visible");
+          if (el.getAttribute("data-once") !== "false") obs.unobserve(el);
+          // Inline-Transition nach Abschluss entfernen, damit CSS-Hover (z. B.
+          // Karten-Lift) wieder schnell reagiert.
+          var total = parseInt(dur, 10) + parseInt(delay, 10) + 60;
+          setTimeout(function () { el.style.transition = ""; }, total);
+        });
+      }, { threshold: parseFloat(th) });
+      groups[th].forEach(function (el) { obs.observe(el); });
+    });
+  }
+
   // Aktiven Navi-Punkt markieren
   function markActiveNav() {
     var path = location.pathname.split("/").pop() || "index.html";
@@ -94,5 +143,6 @@
     wireForms();
     wireFaq();
     wireBeforeAfter();
+    setupReveal();
   });
 })();

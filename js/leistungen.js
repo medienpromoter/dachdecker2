@@ -10,10 +10,11 @@
   if (!S) return;
 
   host.innerHTML = S.leistungen
-    .map(function (l) {
+    .map(function (l, i) {
       var img = (S.bilder[l.slug] && S.bilder[l.slug].karte) || "";
+      var delay = Math.min(i * 90, 540);
       return (
-        '<article class="leistung-card">' +
+        '<article class="leistung-card reveal fade-up" data-delay="' + delay + '" data-duration="550" data-threshold="0.15">' +
         '<div class="card-img"><img loading="lazy" src="' + base + "/images/" + img +
           '" alt="' + l.title + '"></div>' +
         '<div class="card-body"><h3>' + l.title + "</h3><p>" + l.teaser + "</p>" +

@@ -13,11 +13,12 @@
     if (el) el.innerHTML = html;
   }
 
-  // Leistungs-Karten (Bild + Titel + Teaser + Link)
+  // Leistungs-Karten (Bild + Titel + Teaser + Link), gestaffelt eingeblendet
   set("home-leistungen",
-    S.leistungen.map(function (l) {
+    S.leistungen.map(function (l, i) {
       var img = (S.bilder[l.slug] && S.bilder[l.slug].karte) || "";
-      return '<article class="leistung-card">' +
+      var delay = Math.min(i * 90, 540);
+      return '<article class="leistung-card reveal fade-up" data-delay="' + delay + '" data-duration="550" data-threshold="0.15">' +
         '<div class="card-img"><img loading="lazy" src="' + base + "/images/" + img +
           '" alt="' + l.title + '"></div>' +
         '<div class="card-body"><h3>' + l.title + "</h3><p>" + l.teaser + "</p>" +
@@ -33,12 +34,16 @@
     }).join("")
   );
 
-  // Ablauf
+  // Ablauf als Timeline mit gestaffelter Einblendung
   set("home-prozess",
+    '<ol class="steps-flow">' +
     S.prozess.map(function (s, i) {
       var n = String(i + 1).padStart(2, "0");
-      return '<div class="step"><div class="step-num">' + n + "</div><h3>" + s.h + "</h3><p>" + s.p + "</p></div>";
-    }).join("")
+      var delay = Math.min(i * 110, 660);
+      return '<li class="reveal fade-up" data-delay="' + delay + '" data-duration="600" data-threshold="0.2">' +
+        '<span class="step-num">' + n + "</span><h3>" + s.h + "</h3><p>" + s.p + "</p></li>";
+    }).join("") +
+    "</ol>"
   );
 
   // Versprechen

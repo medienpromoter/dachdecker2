@@ -16,6 +16,20 @@
 
   function link(href, label) { return '<a href="' + base + "/" + href + '">' + label + "</a>"; }
 
+  // Unterleistungen (einzelne Leistungen) als Dropdown unter "Leistungen"
+  var leistungen = (window.SITE && window.SITE.leistungen) || [];
+  var subItems = leistungen
+    .map(function (l) { return "<li>" + link("leistungen/" + l.slug + ".html", l.title) + "</li>"; })
+    .join("");
+  var leistungenItem =
+    '<li class="has-sub">' +
+      '<a href="' + base + '/leistungen.html">Leistungen <span class="caret">▾</span></a>' +
+      '<ul class="dropdown">' +
+        "<li>" + link("leistungen.html", "Alle Leistungen") + "</li>" +
+        subItems +
+      "</ul>" +
+    "</li>";
+
   host.innerHTML =
     '<div class="header-inner">' +
       '<a class="logo" href="' + base + '/index.html">' +
@@ -25,7 +39,7 @@
       '<nav class="site-nav" id="nav-list" aria-label="Hauptnavigation">' +
         "<ul>" +
           "<li>" + link("index.html", "Start") + "</li>" +
-          "<li>" + link("leistungen.html", "Leistungen") + "</li>" +
+          leistungenItem +
           "<li>" + link("ueber-uns.html", "Über uns") + "</li>" +
           "<li>" + link("karriere.html", "Karriere") + "</li>" +
           "<li>" + link("kalkulator.html", "Angebotsrechner") + "</li>" +

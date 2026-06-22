@@ -2,7 +2,13 @@
  * generate-leistungen.js
  *
  * Liest content/content.js und generiert daraus die einzelnen
- * Leistungsseiten unter /leistungen/<slug>.html – im Design des Themes.
+ * Leistungsseiten unter /leistungen/<slug>.html.
+ *
+ * Layout (angelehnt an mks-bedachungen.de):
+ *   Hero  →  lokalisierter Intro-Block (Bild + Text + CTA)
+ *         →  abwechselnde Bild/Text-Reihen je Unterthema
+ *         →  Ablauf als Schritte-Block
+ *         →  CTA-Band
  *
  * Aufruf:  node scripts/generate-leistungen.js
  */
@@ -19,48 +25,51 @@ function esc(s) {
   return String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
 }
 
-function renderAbschnitt(a) {
-  let html = `        <div class="abschnitt">\n          <h2>${esc(a.h)}</h2>\n`;
-  if (a.p) html += `          <p>${esc(a.p)}</p>\n`;
+// Eine Bild/Text-Reihe (Bild + Überschrift + Text + ggf. Liste)
+function renderMediaRow(a, img, reverse, title) {
+  let text = `        <div class="mr-text">\n          <h2>${esc(a.h)}</h2>\n`;
+  if (a.p) text += `          <p>${esc(a.p)}</p>\n`;
   if (a.liste) {
-    html += `          <ul class="ticks">\n`;
-    for (const li of a.liste) html += `            <li>${esc(li)}</li>\n`;
-    html += `          </ul>\n`;
+    text += `          <ul class="ticks">\n`;
+    for (const li of a.liste) text += `            <li>${esc(li)}</li>\n`;
+    text += `          </ul>\n`;
   }
-  if (a.schritte) {
-    html += `          <div class="grid cols-2 steps">\n`;
-    a.schritte.forEach((s, i) => {
-      const n = String(i + 1).padStart(2, "0");
-      html += `            <div class="step"><div class="step-num">${n}</div><p>${esc(s)}</p></div>\n`;
-    });
-    html += `          </div>\n`;
-  }
-  html += `        </div>\n`;
-  return html;
+  text += `        </div>\n`;
+  const media =
+    `        <div class="media"><img loading="lazy" src="../images/${img}" alt="${esc(a.h)} – ${esc(title)}"></div>\n`;
+  return `      <div class="media-row${reverse ? " reverse" : ""}">\n${media}${text}      </div>\n`;
 }
 
-function renderGalerie(bilder, title) {
-  if (!bilder || !bilder.galerie || !bilder.galerie.length) return "";
-  const items = bilder.galerie
-    .map((src) => `          <div class="card-img" style="border-radius:var(--radius);overflow:hidden"><img loading="lazy" src="../images/${src}" alt="${esc(title)}"></div>`)
-    .join("\n");
-  return `
-    <section class="section-dark" style="padding-top:0">
-      <div class="wrap">
-        <p class="eyebrow">Einblicke</p>
-        <h2 class="stat-head">${esc(title)} bei uns</h2>
-        <div class="grid cols-4" style="margin-top:1.5rem">
-${items}
-        </div>
-      </div>
-    </section>`;
+// Ablauf-Block als zusammenhängende Timeline (volle Breite)
+function renderSteps(a) {
+  let html = `      <div class="steps-block">\n        <h2>${esc(a.h)}</h2>\n        <ol class="steps-flow">\n`;
+  a.schritte.forEach((s, i) => {
+    const n = String(i + 1).padStart(2, "0");
+    const delay = Math.min(i * 110, 660);
+    html += `          <li class="reveal fade-up" data-delay="${delay}" data-duration="600" data-threshold="0.2"><span class="step-num">${n}</span><p>${esc(s)}</p></li>\n`;
+  });
+  html += `        </ol>\n      </div>\n`;
+  return html;
 }
 
 function renderPage(l) {
   const f = SITE.firma;
   const bilder = (SITE.bilder && SITE.bilder[l.slug]) || {};
   const hero = bilder.hero || bilder.karte || "";
-  const abschnitte = l.abschnitte.map(renderAbschnitt).join("");
+  const pool = (bilder.galerie && bilder.galerie.length ? bilder.galerie : [hero]);
+
+  // Abschnitte in Bild/Text-Reihen bzw. Schritte-Block übersetzen
+  let imgI = 0, rowI = 0, body = "";
+  for (const a of l.abschnitte) {
+    if (a.schritte) {
+      body += renderSteps(a);
+    } else {
+      const img = pool[imgI % pool.length];
+      imgI++;
+      body += renderMediaRow(a, img, rowI % 2 === 1, l.title);
+      rowI++;
+    }
+  }
 
   return `<!DOCTYPE html>
 <html lang="de">
@@ -90,13 +99,19 @@ function renderPage(l) {
       </div>
     </section>
 
-    <!-- Inhalt -->
+    <!-- Lokalisierter Intro-Block (ohne Bild) -->
     <section class="section-light">
-      <div class="wrap" style="max-width:840px">
-        <p class="lead" style="font-size:1.2rem">${esc(l.intro)}</p>
-${abschnitte}      </div>
+      <div class="wrap">
+        <div class="intro-block">
+          <p class="eyebrow">${esc(l.title)}</p>
+          <h2>${esc(l.title)} in ${esc(f.stadt)}</h2>
+          <p class="lead">${esc(l.intro)}</p>
+          <a class="btn btn-primary" href="../${l.cta.ziel}">${esc(l.cta.text)}</a>
+        </div>
+
+${body}      </div>
     </section>
-${renderGalerie(bilder, l.title)}
+
     <!-- CTA -->
     <section class="section-dark">
       <div class="wrap">

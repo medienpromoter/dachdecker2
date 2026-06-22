@@ -543,81 +543,99 @@ const SITE = {
 
   // ---------------------------------------------------------------------
   // Bilder je Leistung (Pfade relativ zu /images/)
-  //   karte  = Vorschaubild (Startseite + Übersicht)
-  //   hero   = großes Bild auf der Detailseite
-  //   galerie = weitere Bilder auf der Detailseite
+  //   karte   = Vorschaubild (Startseite + Übersicht)
+  //   hero    = großes Bild auf der Detailseite
+  //   galerie = ein Bild PRO inhaltlichem Abschnitt, in genau der
+  //             Reihenfolge der "abschnitte" oben (Schritte-Blöcke zählen
+  //             nicht mit). So bekommt jeder Abschnitt sein passendes Bild.
   // ---------------------------------------------------------------------
   bilder: {
     "dacheindeckung": {
       karte: "dacheindeckung/hero/dacheindeckung-hero.jpg",
       hero: "dacheindeckung/hero/dacheindeckung-hero.jpg",
       galerie: [
-        "dacheindeckung/steildach-eindeckung/steildach-eindeckung1.jpg",
-        "dacheindeckung/steildach-eindeckung/schieferdach.jpg",
-        "dacheindeckung/flachdach-eindeckung/kunststoffbahnen1.jpg",
-        "dacheindeckung/flachdach-eindeckung/metalldach.jpg"
+        "dacheindeckung/steildach-eindeckung/steildach-eindeckung1.jpg", // Steildach-Eindeckung
+        "dacheindeckung/flachdach-eindeckung/bitumenbahnen.jpg",         // Flachdach-Eindeckung
+        "dacheindeckung/flachdach-eindeckung/metalldach.jpg",            // Metalldächer
+        "dacheindeckung/steildach-eindeckung/steildach-eindeckung3.jpg"  // Für wen geeignet
       ]
     },
     "dachsanierung-reparatur": {
       karte: "dachsanierung_und_reparatur/teilsanierung/komplettsanierung.jpg",
       hero: "dachsanierung_und_reparatur/teilsanierung/sturm-hagelschadenreparatur.jpg",
       galerie: [
-        "dachsanierung_und_reparatur/teilsanierung/notabadeckung.jpg",
-        "dachsanierung_und_reparatur/teilsanierung/teilsanierung1.jpg",
-        "dachsanierung_und_reparatur/sanierung_von_dachrinnen_und_fallrohren/dachrinnenrepatur.jpg",
-        "dachsanierung_und_reparatur/schornsteinsanierung/schornsteinsanierung.jpg"
+        "dachsanierung_und_reparatur/teilsanierung/teilsanierung1.jpg",                       // Teilsanierung & Reparatur
+        "dachsanierung_und_reparatur/teilsanierung/komplettsanierung.jpg",                    // Komplettsanierung im Bestand
+        "dachsanierung_und_reparatur/teilsanierung/sturm-hagelschadenreparatur2.jpg",         // Sturm- und Hagelschaden
+        "dachsanierung_und_reparatur/sanierung_von_dachrinnen_und_fallrohren/dachrinnenrepatur.jpg", // Dachrinnen & Fallrohre
+        "dachsanierung_und_reparatur/schornsteinsanierung/schornsteinsanierung.jpg",          // Schornsteinsanierung
+        "dachsanierung_und_reparatur/teilsanierung/notabadeckung.jpg"                         // Versicherung (Notabdeckung/Doku)
       ]
     },
     "dachdaemmung": {
       karte: "dachdaemmung/zwischensparrendaemmung/zwischenspaltendaemmung1.png",
-      hero: "dachdaemmung/aufsparrendaemmung/aufsparrendaemmung1.png",
+      hero: "dachdaemmung/flachdachdaemmung/flachdachdaemmung2.png",
       galerie: [
-        "dachdaemmung/zwischensparrendaemmung/zwischenspaltendaemmung1.png",
-        "dachdaemmung/untersparrendaemmung/untersparrendaemmung.png",
-        "dachdaemmung/flachdachdaemmung/flachdachdaemmung.png",
-        "dachdaemmung/daemstoffarten/holzfaser.png"
+        "dachdaemmung/zwischensparrendaemmung/zwischenspaltendaemmung1.png", // Zwischensparrendämmung
+        "dachdaemmung/aufsparrendaemmung/aufsparrendaemmung1.png",           // Aufsparrendämmung
+        "dachdaemmung/untersparrendaemmung/untersparrendaemmung.png",        // Untersparrendämmung
+        "dachdaemmung/flachdachdaemmung/flachdachdaemmung.png",              // Flachdachdämmung
+        "dachdaemmung/daemstoffarten/mieralwolle.png",                      // Dämmstoffe im Überblick
+        "dachdaemmung/daemstoffarten/holzfaser.png",                        // Warum ein Fachbetrieb
+        "dachdaemmung/daemstoffarten/pu_pir_hartschaum.png"                 // Förderung
       ]
     },
     "dachausbau": {
       karte: "dachausbau/ausbau_von_wohnraum/ausbau_von_wohnraum1.png",
-      hero: "dachausbau/ausbau_von_wohnraum/ausbau_von_wohnraum1.png",
+      hero: "dachausbau/dachterrasse/dachterrasse2.png",
       galerie: [
-        "dachausbau/ausbau_von_wohnraum/ausbau_von_wohnraum2.png",
-        "dachausbau/dachterrasse/dachterrasse1.jpg"
+        "dachausbau/ausbau_von_wohnraum/ausbau_von_wohnraum1.png", // Ausbau zum Wohnraum
+        "dachausbau/gauben/gaube.jpg",                            // Dachflächenfenster & Gauben
+        "dachausbau/dachterrasse/dachterrasse1.jpg",              // Dachterrasse & Dacherker
+        "dachausbau/ausbau_von_wohnraum/ausbau_von_wohnraum2.png" // Genehmigungen
       ]
     },
     "photovoltaik": {
       karte: "photovoltaik_auf_dem_bach/pv_montage_auf_steildach/pv_montage_auf_steildach.jpg",
-      hero: "photovoltaik_auf_dem_bach/pv_montage_auf_steildach/pv_montage_auf_steildach.jpg",
+      hero: "photovoltaik_auf_dem_bach/pv_montage_auf_steildach/pv_montage_auf_steildach3.jpg",
       galerie: [
-        "photovoltaik_auf_dem_bach/pv-montage-auf-flachdach/pv-montage-auf-flachdach1.png",
-        "photovoltaik_auf_dem_bach/indach_systeme/indach_systeme1.png",
-        "photovoltaik_auf_dem_bach/kombination_neueindeckung_und_pv/kombination_neueindeckung_und_pv.jpg"
+        "photovoltaik_auf_dem_bach/pv_montage_auf_steildach/pv_montage_auf_steildach.jpg",   // PV-Montage auf dem Steildach
+        "photovoltaik_auf_dem_bach/pv-montage-auf-flachdach/pv-montage-auf-flachdach1.png",  // PV-Montage auf dem Flachdach
+        "photovoltaik_auf_dem_bach/indach_systeme/indach_systeme1.png",                      // Indach-Systeme
+        "photovoltaik_auf_dem_bach/kombination_neueindeckung_und_pv/kombination_neueindeckung_und_pv.jpg", // Neueindeckung + PV
+        "photovoltaik_auf_dem_bach/pv_montage_auf_steildach/pv_montage_auf_steildach2.jpg"   // Wer macht was
       ]
     },
     "klempnerarbeiten": {
       karte: "klempnerarbeiten_spengelerarbeit/dachrinnen_und_fallrohre/dachrinne.jpg",
-      hero: "klempnerarbeiten_spengelerarbeit/dachrinnen_und_fallrohre/dachrinnenmontage.jpg",
+      hero: "klempnerarbeiten_spengelerarbeit/dachrinnen_und_fallrohre/dachrinne2.jpg",
       galerie: [
-        "klempnerarbeiten_spengelerarbeit/dachrinnen_und_fallrohre/fallrohr.jpg",
-        "klempnerarbeiten_spengelerarbeit/verblechung_und_anschluesse/verblechung.png",
-        "klempnerarbeiten_spengelerarbeit/dachentwaesserung/dachentwaesserung.jpg",
-        "klempnerarbeiten_spengelerarbeit/schneefangsysteme/schneefangsystem.png"
+        "klempnerarbeiten_spengelerarbeit/dachrinnen_und_fallrohre/dachrinne.jpg",        // Dachrinnen & Fallrohre
+        "klempnerarbeiten_spengelerarbeit/verblechung_und_anschluesse/verblechung.png",   // Verblechung & Anschlüsse
+        "klempnerarbeiten_spengelerarbeit/dachentwaesserung/dachentwaesserung.jpg",       // Dachentwässerung
+        "klempnerarbeiten_spengelerarbeit/schneefangsysteme/schneefangsystem.png",        // Schneefangsysteme
+        "klempnerarbeiten_spengelerarbeit/dachrinnen_und_fallrohre/dachrinnenmontage.jpg" // Wartung nicht vergessen
       ]
     },
     "wartung-dach-check": {
-      karte: "dachsanierung_und_reparatur/teilsanierung/teilsanierung1.jpg",
-      hero: "dachsanierung_und_reparatur/teilsanierung/teilsanierung1.jpg",
+      karte: "wartung_und_dach-check/jaehrlicher_dach-check/jaehrlicher_dach-check.png",
+      hero: "wartung_und_dach-check/jaehrlicher_dach-check/jaehrlicher_dach-check3.png",
       galerie: [
-        "dachsanierung_und_reparatur/sanierung_von_dachrinnen_und_fallrohren/labuschutz.jpg",
-        "dachsanierung_und_reparatur/sanierung_von_dachrinnen_und_fallrohren/dachrinnenrepatur2.jpg"
+        "wartung_und_dach-check/jaehrlicher_dach-check/jaehrlicher_dach-check.png",                  // Jährlicher Dach-Check
+        "wartung_und_dach-check/dachrinnenreinigung/dachrinnenreinigung.png",                        // Dachrinnenreinigung
+        "wartung_und_dach-check/moosentfernung_und_reinigung_der_dachflaeche/moosentfernung.png",    // Moosentfernung & Reinigung
+        "wartung_und_dach-check/wartungsvertrag/wartungsvertrag1.png",                               // Wartungsvertrag
+        "wartung_und_dach-check/jaehrlicher_dach-check/jaehrlicher_dach-check2.png"                  // Was Ihnen Wartung bringt
       ]
     },
     "geruestbau": {
       karte: "geruestbau/gerueststellung/gerueststellung.png",
-      hero: "geruestbau/gerueststellung/gerueststellung.png",
+      hero: "geruestbau/geruestverleih/geruestverleih.png",
       galerie: [
-        "geruestbau/geruestverleih/geruestverleih.png"
+        "geruestbau/gerueststellung/gerueststellung.png", // Gerüst für Ihr Bauvorhaben
+        "geruestbau/geruestverleih/geruestverleih.png",   // Gerüstverleih an Dritte
+        "geruestbau/gerueststellung/gerueststellung.png", // Fassaden- und Dachfanggerüst
+        "geruestbau/geruestverleih/geruestverleih.png"    // Sicherheit
       ]
     }
   }
