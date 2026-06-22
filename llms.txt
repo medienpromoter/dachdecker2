@@ -1,0 +1,35 @@
+# [Firmenname] – Dachdecker-Meisterbetrieb aus [Stadt]
+
+> Dachdecker-Meisterbetrieb aus [Stadt], tätig in [Region] seit [Gründungsjahr].
+> Wir decken Dächer neu ein, sanieren und reparieren sie, dämmen gegen
+> Wärmeverlust, bauen Dächer aus, montieren Photovoltaik und sind bei
+> Sturmschäden kurzfristig vor Ort. Meisterbetrieb, Innungsmitglied,
+> herstellerzertifiziert (Braas, Creaton, Bauder, VELUX), 4,9 ★ bei Google.
+
+## Kontakt
+- Telefon: [Telefonnummer]
+- Notdienst (Sturm-/Wasserschaden): [Notdienst-Nummer]
+- E-Mail: info@[domain].de
+- Bewerbungen: bewerbung@[domain].de
+- Adresse: [Straße Hausnummer], [PLZ Stadt]
+- Einzugsgebiet: [Stadt] und [Region]
+
+## Leistungen
+- [Dacheindeckung](https://www.[domain].de/leistungen/dacheindeckung.html): Steildach (Ton, Beton, Schiefer, Faserzement), Flachdach (Bitumen, Kunststoffbahnen, Gründach), Metalldach (Stehfalz, Trapezblech).
+- [Dachsanierung & Reparatur](https://www.[domain].de/leistungen/dachsanierung-reparatur.html): Undichtigkeiten, Komplettsanierung, Sturm- und Hagelschaden inkl. Versicherungsabwicklung, Dachrinnen, Schornsteinanschluss.
+- [Dachdämmung](https://www.[domain].de/leistungen/dachdaemmung.html): Zwischensparren-, Aufsparren-, Untersparren- und Flachdachdämmung; Förderung über BAFA/KfW (BEG).
+- [Dachausbau](https://www.[domain].de/leistungen/dachausbau.html): Ausbau zu Wohnraum, Dachflächenfenster, Gauben, Dachterrasse.
+- [Photovoltaik](https://www.[domain].de/leistungen/photovoltaik.html): PV-Montage auf Steil- und Flachdach, Indach-Systeme, dichte Durchdringungen; Elektrik über Partner-Elektrobetrieb.
+- [Klempner- & Spenglerarbeiten](https://www.[domain].de/leistungen/klempnerarbeiten.html): Dachrinnen, Fallrohre, Verblechung, Dachentwässerung, Schneefangsysteme.
+- [Wartung & Dach-Check](https://www.[domain].de/leistungen/wartung-dach-check.html): jährlicher Dach-Check, Rinnenreinigung, Moosentfernung, Wartungsvertrag.
+- [Gerüstbau](https://www.[domain].de/leistungen/geruestbau.html): geprüfte Gerüste, im Auftrag enthalten oder separat.
+
+## Weitere Seiten
+- [Über uns](https://www.[domain].de/ueber-uns.html)
+- [Karriere & Bewerbung](https://www.[domain].de/karriere.html): wir suchen Dachdecker, Zimmerer, Klempner/Spengler und Azubis.
+- [Kontakt & Angebot](https://www.[domain].de/kontakt.html)
+- [Angebotsrechner](https://www.[domain].de/kalkulator.html)
+
+## Hinweise
+- Bei akutem Schaden (Sturm, Wassereintritt) ist ein Anruf der schnellste Weg.
+- Verbindliche Preise nur nach kostenlosem Vor-Ort-Termin; der Angebotsrechner liefert nur grobe Richtwerte.

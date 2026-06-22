@@ -1,0 +1,16 @@
+# Statische Auslieferung der Website über nginx.
+# Vor dem Start einmal die Leistungsseiten generieren:
+#   node scripts/generate-leistungen.js
+# Danach:
+#   docker compose up -d   ->  http://localhost:8080
+
+services:
+  web:
+    image: nginx:alpine
+    container_name: dachdecker-website
+    ports:
+      - "8080:80"
+    volumes:
+      - ./:/usr/share/nginx/html:ro
+      - ./nginx.conf:/etc/nginx/conf.d/default.conf:ro
+    restart: unless-stopped

@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Angebotsrechner – [Firmenname] | Dachdecker aus [Stadt]</title>
+  <meta name="description" content="Grobe Kosten-Orientierung für Ihr Dachprojekt in [Stadt]: Dachfläche und Leistung wählen und unverbindliche Hausnummer erhalten. Verbindliches Angebot nach Vor-Ort-Termin.">
+  <link rel="canonical" href="https://www.[domain].de/kalkulator.html">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <div id="site-header" data-base="."></div>
+
+  <main>
+    <section class="section-dark">
+      <div class="wrap">
+        <p class="eyebrow">Angebotsrechner</p>
+        <h1>Grobe Kosten in 30 Sekunden</h1>
+        <p class="lead">Eine Orientierung, womit Sie ungefähr rechnen müssen – mehr nicht. Der echte Preis hängt vom Zustand der Konstruktion, der Zugänglichkeit und Ihrer Materialwahl ab. Ein verbindliches Angebot gibt es nach einem kostenlosen Termin vor Ort.</p>
+      </div>
+    </section>
+
+    <section class="section-light">
+      <div class="wrap" style="max-width:760px">
+        <div class="leistung-card"><div class="card-body">
+          <form id="rechner">
+            <div class="form-grid">
+              <div class="field full">
+                <label for="leistung">Was ist geplant?</label>
+                <select id="leistung">
+                  <option value="200">Neueindeckung Steildach</option>
+                  <option value="150">Flachdach-Sanierung</option>
+                  <option value="90">Dachdämmung (Aufsparren)</option>
+                  <option value="60">Zwischensparrendämmung</option>
+                  <option value="250">Photovoltaik-Montage (inkl. Trägersystem)</option>
+                </select>
+              </div>
+              <div class="field"><label for="flaeche">Dachfläche in m²</label><input id="flaeche" type="number" min="1" value="120"></div>
+              <div class="field"><label class="check-row" style="color:var(--ink-mut);margin-top:1.8rem"><input id="geruest" type="checkbox" checked> Gerüst erforderlich</label></div>
+              <div class="field full"><button class="btn btn-primary btn-lg" type="button" id="rechnen">Schätzung anzeigen</button></div>
+            </div>
+          </form>
+        </div></div>
+
+        <div id="ergebnis" hidden style="margin-top:1.5rem">
+          <div class="leistung-card"><div class="card-body">
+            <h3>Grobe Orientierung</h3>
+            <p id="ergebnis-text" style="font-size:1.3rem;color:var(--ink)"></p>
+            <p><strong>Wichtig:</strong> Das ist nur eine Hausnummer, kein Angebot. Für einen verbindlichen Preis schauen wir uns Ihr Dach an.</p>
+            <div class="btn-row">
+              <a class="btn btn-primary" href="kontakt.html">Verbindliches Angebot anfragen</a>
+              <a class="btn btn-secondary" href="tel:[+49…]">☎ [Telefonnummer]</a>
+            </div>
+          </div></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section-dark">
+      <div class="wrap">
+        <div class="cta-band">
+          <div><h2>Lieber gleich ein echtes Angebot?</h2><p style="margin:0;color:#063d23">Wir kommen vorbei, messen auf und rechnen genau – kostenlos.</p></div>
+          <div class="btn-row"><a class="btn btn-primary btn-lg" href="kontakt.html">Kostenlosen Dach-Check anfragen</a></div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <a class="fab" href="tel:[+49…]" aria-label="Anrufen">☎</a>
+  <div id="site-footer" data-base="."></div>
+
+  <script src="content/content.js"></script>
+  <script src="js/nav.js"></script>
+  <script src="js/footer.js"></script>
+  <script src="js/main.js"></script>
+  <script>
+    (function () {
+      var btn = document.getElementById("rechnen");
+      if (!btn) return;
+      btn.addEventListener("click", function () {
+        var preisProM2 = parseFloat(document.getElementById("leistung").value);
+        var flaeche = parseFloat(document.getElementById("flaeche").value) || 0;
+        var geruest = document.getElementById("geruest").checked;
+        var summe = preisProM2 * flaeche;
+        if (geruest) summe += flaeche * 12;
+        var von = Math.round((summe * 0.85) / 100) * 100;
+        var bis = Math.round((summe * 1.2) / 100) * 100;
+        document.getElementById("ergebnis-text").textContent =
+          "ca. " + von.toLocaleString("de-DE") + " € – " + bis.toLocaleString("de-DE") + " € (inkl. MwSt., ohne Gewähr)";
+        document.getElementById("ergebnis").hidden = false;
+      });
+    })();
+  </script>
+</body>
+</html>

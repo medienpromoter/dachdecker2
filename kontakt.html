@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Kontakt & Angebot – [Firmenname] | Dachdecker aus [Stadt]</title>
+  <meta name="description" content="Kontakt zum Dachdecker-Meisterbetrieb [Firmenname] aus [Stadt]: anrufen bei akutem Schaden oder Angebot über das Formular anfragen. Telefon, E-Mail und Adresse.">
+  <link rel="canonical" href="https://www.[domain].de/kontakt.html">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <div id="site-header" data-base="."></div>
+
+  <main>
+    <section class="section-dark">
+      <div class="wrap">
+        <p class="eyebrow">Kontakt &amp; Angebot</p>
+        <h1>Zwei Wege, ein Ziel</h1>
+        <p class="lead">Bei akutem Schaden rufen Sie am besten direkt an. Für geplante Vorhaben – neues Dach, Dämmung, PV, Ausbau – schreiben Sie uns kurz über das Formular; wir melden uns für einen kostenlosen Dach-Check.</p>
+
+        <div class="notdienst" style="margin-top:2rem">
+          <div>
+            <h2>Akuter Schaden? Direkt anrufen</h2>
+            <p>Wasser im Haus, Sturmschaden, lose Ziegel – wir sichern Ihr Dach kurzfristig ab.</p>
+          </div>
+          <div class="btn-row">
+            <a class="btn btn-danger btn-lg" href="tel:[+49…]">☎ [Telefonnummer]</a>
+            <a class="btn btn-secondary btn-lg" href="tel:[+49…]">Notdienst: [Notdienst-Nummer]</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section-light">
+      <div class="wrap">
+        <div class="grid cols-2" style="align-items:start">
+          <div>
+            <p class="eyebrow">Angebot anfragen</p>
+            <h2>Dach-Check oder Angebot</h2>
+            <p class="lead">So wenige Angaben wie möglich – den Rest klären wir beim Termin.</p>
+            <form data-demo action="#" method="post">
+              <div class="form-grid">
+                <div class="field"><label for="name">Name *</label><input id="name" name="name" type="text" required></div>
+                <div class="field"><label for="kontakt">Telefon / E-Mail *</label><input id="kontakt" name="kontakt" type="text" required></div>
+                <div class="field full">
+                  <label for="anliegen">Worum geht es?</label>
+                  <select id="anliegen" name="anliegen">
+                    <option>Neues Dach / Eindeckung</option>
+                    <option>Dachsanierung / Reparatur</option>
+                    <option>Sturmschaden</option>
+                    <option>Dachdämmung</option>
+                    <option>Dachausbau</option>
+                    <option>Photovoltaik</option>
+                    <option>Dachrinnen / Klempnerarbeiten</option>
+                    <option>Wartung / Dach-Check</option>
+                    <option>Gerüstbau</option>
+                    <option>Sonstiges</option>
+                  </select>
+                </div>
+                <div class="field full"><label for="nachricht">Ihre Nachricht (optional)</label><textarea id="nachricht" name="nachricht" rows="4"></textarea></div>
+                <div class="field full"><label class="check-row" style="color:var(--ink-mut)"><input type="checkbox" name="datenschutz" required> Ich habe die <a href="datenschutz.html">Datenschutzerklärung</a> gelesen. *</label></div>
+                <div class="field full"><button class="btn btn-primary btn-lg" type="submit">Anfrage absenden</button></div>
+              </div>
+              <p class="form-msg" hidden role="status" style="margin-top:1rem;color:var(--ink)"></p>
+            </form>
+            <p><small>* Pflichtfeld. Das Formular muss vor dem Live-Gang an ein Postfach/Backend angebunden werden.</small></p>
+          </div>
+
+          <div>
+            <p class="eyebrow">So erreichen Sie uns</p>
+            <div class="contact-tiles" style="grid-template-columns:1fr;text-align:left;gap:1.2rem">
+              <div class="leistung-card"><div class="card-body">
+                <h3>Telefon</h3>
+                <p><a href="tel:[+49…]">[Telefonnummer]</a><br>Notdienst: <a href="tel:[+49…]">[Notdienst-Nummer]</a></p>
+              </div></div>
+              <div class="leistung-card"><div class="card-body">
+                <h3>E-Mail</h3>
+                <p><a href="mailto:info@[domain].de">info@[domain].de</a></p>
+              </div></div>
+              <div class="leistung-card"><div class="card-body">
+                <h3>Adresse</h3>
+                <p>[Firmenname]<br>[Straße Hausnummer]<br>[PLZ Stadt]</p>
+              </div></div>
+              <div class="leistung-card"><div class="card-body">
+                <h3>Öffnungszeiten</h3>
+                <p>Mo–Fr [08:00–17:00 Uhr]</p>
+              </div></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section-dark">
+      <div class="wrap">
+        <p class="eyebrow">Anfahrt</p>
+        <h2 class="stat-head">Wir sind in [Stadt] und [Region] unterwegs</h2>
+        <p class="lead">Eine Karte (z. B. Google Maps) wird hier erst nach Ihrer Einwilligung geladen – siehe <a href="datenschutz.html">Datenschutz</a>.</p>
+        <div style="aspect-ratio:21/7;background:var(--surface);border:1px dashed var(--line);border-radius:var(--radius);display:grid;place-items:center;color:var(--text-mut)">Karte (nach Einwilligung)</div>
+      </div>
+    </section>
+  </main>
+
+  <a class="fab" href="tel:[+49…]" aria-label="Anrufen">☎</a>
+  <div id="site-footer" data-base="."></div>
+
+  <script src="content/content.js"></script>
+  <script src="js/nav.js"></script>
+  <script src="js/footer.js"></script>
+  <script src="js/main.js"></script>
+</body>
+</html>

@@ -1,0 +1,47 @@
+name: Build & Deploy
+
+# Generiert beim Deployment die Leistungsseiten aus content/content.js
+# und veröffentlicht die Website.
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Code auschecken
+        uses: actions/checkout@v4
+
+      - name: Node einrichten
+        uses: actions/setup-node@v4
+        with:
+          node-version: "20"
+
+      - name: Leistungsseiten generieren
+        run: node scripts/generate-leistungen.js
+
+      # Variante A: Veröffentlichung über GitHub Pages
+      - name: Pages-Artefakt hochladen
+        uses: actions/upload-pages-artifact@v3
+        with:
+          path: .
+
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    permissions:
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - name: Auf GitHub Pages veröffentlichen
+        id: deployment
+        uses: actions/deploy-pages@v4
+
+  # Hinweis: Bei Deployment auf eigenen Server (Docker/nginx) stattdessen
+  # die generierten Dateien per rsync/scp übertragen – siehe README.md.
