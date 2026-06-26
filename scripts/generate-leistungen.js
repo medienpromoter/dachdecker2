@@ -27,7 +27,8 @@ function esc(s) {
 
 // Eine Bild/Text-Reihe (Bild + Überschrift + Text + ggf. Liste)
 function renderMediaRow(a, img, reverse, title) {
-  let text = `        <div class="mr-text">\n          <h2>${esc(a.h)}</h2>\n`;
+  // Text fadet sanft hoch, das Bild schiebt von seiner Seite herein
+  let text = `        <div class="mr-text reveal fade-up distance-sm" data-duration="600" data-easing="ease-out" data-delay="80" data-threshold="0.2">\n          <h2>${esc(a.h)}</h2>\n`;
   if (a.p) text += `          <p>${esc(a.p)}</p>\n`;
   if (a.liste) {
     text += `          <ul class="ticks">\n`;
@@ -35,8 +36,9 @@ function renderMediaRow(a, img, reverse, title) {
     text += `          </ul>\n`;
   }
   text += `        </div>\n`;
+  const slide = reverse ? "fade-left" : "fade-right";
   const media =
-    `        <div class="media"><img loading="lazy" src="../images/${img}" alt="${esc(a.h)} – ${esc(title)}"></div>\n`;
+    `        <div class="media reveal ${slide} distance-sm" data-duration="700" data-easing="ease-out" data-threshold="0.2"><img loading="lazy" src="../images/${img}" alt="${esc(a.h)} – ${esc(title)}"></div>\n`;
   return `      <div class="media-row${reverse ? " reverse" : ""}">\n${media}${text}      </div>\n`;
 }
 
@@ -102,7 +104,7 @@ function renderPage(l) {
     <!-- Lokalisierter Intro-Block (ohne Bild) -->
     <section class="section-light">
       <div class="wrap">
-        <div class="intro-block">
+        <div class="intro-block reveal fade-up distance-sm" data-duration="600" data-easing="ease-out" data-threshold="0.15">
           <p class="eyebrow">${esc(l.title)}</p>
           <h2>${esc(l.title)} in ${esc(f.stadt)}</h2>
           <p class="lead">${esc(l.intro)}</p>
@@ -115,7 +117,7 @@ ${body}      </div>
     <!-- CTA -->
     <section class="section-dark">
       <div class="wrap">
-        <div class="cta-band">
+        <div class="cta-band reveal fade-up distance-sm" data-duration="600" data-easing="ease-out" data-threshold="0.25">
           <div>
             <h2>${esc(l.cta.text)}</h2>
             <p style="margin:0;color:#063d23">Kostenlose Beratung vor Ort in ${esc(f.stadt)} und ${esc(f.region)}.</p>

@@ -17,8 +17,8 @@
   set("home-leistungen",
     S.leistungen.map(function (l, i) {
       var img = (S.bilder[l.slug] && S.bilder[l.slug].karte) || "";
-      var delay = Math.min(i * 90, 540);
-      return '<article class="leistung-card reveal fade-up" data-delay="' + delay + '" data-duration="550" data-threshold="0.15">' +
+      var delay = Math.min(i * 70, 420);
+      return '<article class="leistung-card reveal fade-up distance-sm" data-delay="' + delay + '" data-duration="500" data-threshold="0.15">' +
         '<div class="card-img"><img loading="lazy" src="' + base + "/images/" + img +
           '" alt="' + l.title + '"></div>' +
         '<div class="card-body"><h3>' + l.title + "</h3><p>" + l.teaser + "</p>" +
@@ -61,20 +61,22 @@
     }).join("")
   );
 
-  // Kundenstimmen
+  // Kundenstimmen (gestaffelt)
   set("home-testimonials",
-    S.testimonials.map(function (t) {
+    S.testimonials.map(function (t, i) {
       var initial = (t.name || "?").replace(/[^A-Za-zÄÖÜ]/g, "").charAt(0) || "★";
-      return '<div class="quote"><div class="stars">★★★★★</div><p>„' + t.text + '"</p>' +
+      var delay = i * 70;
+      return '<div class="quote reveal fade-up distance-sm" data-delay="' + delay + '" data-duration="500" data-easing="ease-out"><div class="stars">★★★★★</div><p>„' + t.text + '"</p>' +
         '<div class="who"><span class="avatar">' + initial + '</span><span>' + t.name +
         (t.ort ? " · " + t.ort : "") + "</span></div></div>";
     }).join("")
   );
 
-  // FAQ (Accordion-Markup; Verhalten in main.js)
+  // FAQ (Accordion-Markup; Verhalten in main.js), gestaffelt eingeblendet
   set("home-faq",
-    S.faq.map(function (q) {
-      return '<div class="faq-item">' +
+    S.faq.map(function (q, i) {
+      var delay = Math.min(i * 50, 300);
+      return '<div class="faq-item reveal fade-up distance-sm" data-delay="' + delay + '" data-duration="450" data-easing="ease-out" data-threshold="0.2">' +
         '<button class="faq-q" aria-expanded="false"><span>' + q.frage + '</span><span class="pm">+</span></button>' +
         '<div class="faq-a"><p>' + q.antwort + "</p></div></div>";
     }).join("")

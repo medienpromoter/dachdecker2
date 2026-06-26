@@ -8,12 +8,13 @@
   // Früh markieren, dass JS aktiv ist (steuert Reveal-Startzustand im CSS)
   document.documentElement.classList.add("js-ready");
 
-  // Easing-Schlüsselwörter -> cubic-bezier
+  // Easing-Schlüsselwörter -> cubic-bezier (starke Kurven nach Emil Kowalski;
+  // die CSS-Standardkurven sind zu schwach für intentionale Bewegung)
   var EASING = {
-    "ease-out": "cubic-bezier(.22,.61,.36,1)",
-    "ease-in": "cubic-bezier(.55,.06,.68,.19)",
-    "ease-in-out": "cubic-bezier(.65,.05,.36,1)",
-    "ease-out-back": "cubic-bezier(.34,1.56,.64,1)",
+    "ease-out": "cubic-bezier(0.23, 1, 0.32, 1)",
+    "ease-in": "cubic-bezier(0.55, 0.06, 0.68, 0.19)",
+    "ease-in-out": "cubic-bezier(0.77, 0, 0.175, 1)",
+    "ease-out-back": "cubic-bezier(0.34, 1.4, 0.64, 1)",
     "linear": "linear"
   };
 
